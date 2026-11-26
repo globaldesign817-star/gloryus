@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marketplace — Gloryus</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+  <b>GLORYUS</b>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/marketplace" class="active">Marketplace</a>
+    <a href="/events">Events</a>
+    <a href="/contact">Contact</a>
+    <a class="btn" href="/contact">Get in touch</a>
+  </div>
+</nav>
+
+<section>
+  <div class="tag">Gloryus Marketplace</div>
+  <h2>Commerce at global scale.</h2>
+  <p class="lead">A multi-vendor marketplace built for every way of selling, with intelligence baked in and regional deployment from day one.</p>
+  <div class="grid">
+    <div class="card"><h3>Vendors &amp; Storefronts</h3><p>Onboarding, catalogs, payouts and seller analytics.</p></div>
+    <div class="card"><h3>Affiliates &amp; Dropshippers</h3><p>Tracked links, commissions and automated supplier fulfillment.</p></div>
+    <div class="card"><h3>Subscriptions &amp; Auctions</h3><p>Recurring billing, live bidding and reserve pricing.</p></div>
+    <div class="card"><h3>Digital Goods</h3><p>Instant delivery, licensing and secure downloads.</p></div>
+    <div class="card"><h3>Logistics Management</h3><p>Carrier routing, tracking and returns across borders.</p></div>
+    <div class="card"><h3>Dynamic Pricing</h3><p>Demand-aware price optimization with guardrails.</p></div>
+    <div class="card"><h3>AI Customer Support</h3><p>24/7 multilingual assistance with human escalation.</p></div>
+    <div class="card"><h3>Predictive Inventory</h3><p>Forecasting that restocks before you run out.</p></div>
+  </div>
+</section>
+
+<section id="vendor-signup">
+  <div class="tag">Sell with Gloryus</div>
+  <h2>Apply to become a vendor.</h2>
+  <p class="lead">Tell us about your business and we will set up your storefront.</p>
+  <div class="panel">
+    <form name="vendors" method="POST" action="/sent.html" data-netlify="true" netlify-honeypot="company-url">
+      <input type="hidden" name="form-name" value="vendors">
+      <label for="business">Business name</label>
+      <input id="business" name="business" type="text" required maxlength="160">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required maxlength="200">
+      <label for="category">Category</label>
+      <input id="category" name="category" list="category-list" type="text" maxlength="80" placeholder="e.g. retail, digital goods, services">
+      <datalist id="category-list">
+        <option value="retail"></option>
+        <option value="digital goods"></option>
+        <option value="services"></option>
+        <option value="dropshipping"></option>
+        <option value="other"></option>
+      </datalist>
+      <label for="website">Website (optional)</label>
+      <input id="website" name="website" type="url" maxlength="200" placeholder="https://">
+      <p style="display:none"><label>Leave this field empty: <input name="company-url"></label></p>
+      <button class="cta" type="submit">Apply as a vendor</button>
+      <p class="note">Your application goes straight to the Gloryus vendor pipeline.</p>
+    </form>
+  </div>
+</section>
+
+<footer>&copy; Gloryus LLC &middot; www.gloryusn.site</footer>
+</body>
+</html>

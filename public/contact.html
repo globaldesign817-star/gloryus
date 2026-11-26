@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact — Gloryus</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+  <b>GLORYUS</b>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/marketplace">Marketplace</a>
+    <a href="/events">Events</a>
+    <a href="/contact" class="active">Contact</a>
+    <a class="btn" href="#write">Write to us</a>
+  </div>
+</nav>
+
+<section class="contact" style="border-top:0">
+  <div class="tag">Gloryus LLC</div>
+  <h2>Let&rsquo;s build what&rsquo;s next.</h2>
+  <p class="lead" style="margin:0 auto">Media marketing consultant and platform builder.</p>
+  <a class="mail" href="mailto:iam@gloryusmarketing.com">iam@gloryusmarketing.com</a>
+</section>
+
+<section id="write">
+  <div class="tag">Send a message</div>
+  <h2>What are you planning?</h2>
+  <p class="lead">Marketplace, events, media or partnerships — write below and it lands directly in the Gloryus inbox.</p>
+  <div class="panel">
+    <form data-endpoint="/api/contact" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required maxlength="120">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required maxlength="200">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required minlength="10" maxlength="2000"></textarea>
+      <button class="cta" type="submit">Send message</button>
+      <div class="form-ok">Message sent. We will reply as soon as we can.</div>
+      <div class="form-err"></div>
+      <p class="note">Or email us directly at iam@gloryusmarketing.com.</p>
+    </form>
+  </div>
+</section>
+
+<footer>&copy; Gloryus LLC &middot; www.gloryusn.site</footer>
+<script src="/js/forms.js"></script>
+</body>
+</html>

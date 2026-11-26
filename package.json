@@ -1,0 +1,18 @@
+{
+  "name": "gloryus",
+  "version": "1.0.0",
+  "description": "Gloryus — Marketplace & Events Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

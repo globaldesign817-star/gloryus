@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin — Gloryus</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+  <b>GLORYUS</b>
+  <div class="links">
+    <a href="/">View site</a>
+    <a href="#" id="refresh">Refresh</a>
+  </div>
+</nav>
+
+<section>
+  <div class="tag">Admin</div>
+  <h2>Inbox &amp; signups</h2>
+  <p class="count" id="count">Loading&hellip;</p>
+
+  <h2 style="font-size:1.4rem">Contact messages</h2>
+  <table id="contacts">
+    <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Message</th><th>Received</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h2 style="font-size:1.4rem;margin-top:48px">Vendor applications</h2>
+  <table id="vendors">
+    <thead><tr><th>#</th><th>Business</th><th>Email</th><th>Category</th><th>Website</th><th>Received</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h2 style="font-size:1.4rem;margin-top:48px">Event signups</h2>
+  <table id="eventSignups">
+    <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Interest</th><th>Received</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="form-err" id="loaderr" style="margin-top:24px"></div>
+</section>
+
+<footer>&copy; Gloryus LLC &middot; admin dashboard</footer>
+<script>
+(function(){
+  function esc(s){var d=document.createElement('div');d.textContent=(s==null?'':String(s));return d.innerHTML}
+  function cell(v){return '<td>'+esc(v)+'</td>'}
+  function fill(tableId,rows,cells){
+    var tb=document.querySelector('#'+tableId+' tbody');
+    tb.innerHTML=(rows||[]).map(function(r){
+      return '<tr>'+cells.map(function(c){return cell(r[c])}).join('')+'</tr>';
+    }).join('');
+  }
+  function load(){
+    var errEl=document.getElementById('loaderr');
+    errEl.style.display='none';
+    fetch('/api/admin/data').then(function(r){
+      if(r.status===401){throw new Error('unauthorized')}
+      return r.json();
+    }).then(function(d){
+      if(!d.ok)throw new Error('bad response');
+      fill('contacts',d.contacts,['id','name','email','message','created_at']);
+      fill('vendors',d.vendors,['id','business','email','category','website','created_at']);
+      fill('eventSignups',d.eventSignups,['id','name','email','interest','created_at']);
+      var n=d.contacts.length+d.vendors.length+d.eventSignups.length;
+      document.getElementById('count').textContent=n+' total records';
+    }).catch(function(e){
+      if(e.message==='unauthorized'){window.location.reload()}
+      else{errEl.textContent='Failed to load data: '+e.message;errEl.style.display='block'}
+    });
+  }
+  document.getElementById('refresh').addEventListener('click',function(e){e.preventDefault();load()});
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Events — Gloryus</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+  <b>GLORYUS</b>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/marketplace">Marketplace</a>
+    <a href="/events" class="active">Events</a>
+    <a href="/contact">Contact</a>
+    <a class="btn" href="/contact">Get in touch</a>
+  </div>
+</nav>
+
+<section>
+  <div class="tag">Gloryus Events</div>
+  <h2>Events that reach everywhere.</h2>
+  <p class="lead">Plan, sell, stream and measure conferences and experiences, in person and online, from one connected system.</p>
+  <div class="grid">
+    <div class="card"><h3>Hybrid Events</h3><p>Seamless in-room and virtual attendee experiences.</p></div>
+    <div class="card"><h3>Ticketing</h3><p>Tiers, promo codes, check-in and secure checkout.</p></div>
+    <div class="card"><h3>Livestreaming</h3><p>Multi-track broadcast with on-demand replays.</p></div>
+    <div class="card"><h3>Networking &amp; AI Matchmaking</h3><p>Smart introductions based on goals and interests.</p></div>
+    <div class="card"><h3>Sponsorship Management</h3><p>Packages, placements and sponsor ROI reporting.</p></div>
+    <div class="card"><h3>Venue Management</h3><p>Floor plans, capacity, vendors and scheduling.</p></div>
+    <div class="card"><h3>Real-Time Analytics</h3><p>Live dashboards for attendance, engagement and revenue.</p></div>
+  </div>
+</section>
+
+<section id="event-signup">
+  <div class="tag">Stay in the loop</div>
+  <h2>Going to Gloryus events?</h2>
+  <p class="lead">Sign up and we will send you dates, speaker line-ups and early-bird tickets.</p>
+  <div class="panel">
+    <form name="event-signups" method="POST" action="/sent.html" data-netlify="true" netlify-honeypot="company-url">
+      <input type="hidden" name="form-name" value="event-signups">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required maxlength="120">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required maxlength="200">
+      <label for="interest">Main interest</label>
+      <input id="interest" name="interest" list="interest-list" type="text" maxlength="80" placeholder="e.g. attending, speaking, sponsoring">
+      <datalist id="interest-list">
+        <option value="attending"></option>
+        <option value="speaking"></option>
+        <option value="sponsoring"></option>
+        <option value="hosting"></option>
+      </datalist>
+      <p style="display:none"><label>Leave this field empty: <input name="company-url"></label></p>
+      <button class="cta ghost" type="submit">Sign up for updates</button>
+      <p class="note">No spam. Event updates only.</p>
+    </form>
+  </div>
+</section>
+
+<footer>&copy; Gloryus LLC &middot; www.gloryusn.site</footer>
+</body>
+</html>
